@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Integrador - Registro de Aprendices</title>
+    <!--M-->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 750px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .campo {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        small {
+            color: red;
+            display: block;
+            margin-top: 3px;
+        }
+
+        .radios {
+            display: flex;
+            gap: 15px;
+        }
+
+        .radios label {
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .radios input {
+            width: auto;
+        }
+
+        button {
+            padding: 10px 16px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f4f4f4;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Registro de Aprendices</h1>
+    <p>Completa el formulario para inscribir un aprendiz en el sistema.</p>
+
+    <form id="formRegistro">
+        <div class="campo">
+            <label for="nombre">Nombre completo:</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej. Laura Gómez">
+            <small id="errorNombre"></small>
+        </div>
+
+        <div class="campo">
+            <label for="documento">Número de documento:</label>
+            <input type="text" id="documento" name="documento" placeholder="Ej. 1020304050">
+            <small id="errorDocumento"></small>
+        </div>
+
+        <div class="campo">
+            <label for="correo">Correo electrónico:</label>
+            <input type="email" id="correo" name="correo" placeholder="Ej. laura@correo.com">
+            <small id="errorCorreo"></small>
+        </div>
+
+        <div class="campo">
+            <label for="programa">Programa de formación:</label>
+            <select id="programa" name="programa">
+                <option value="">-- Selecciona un programa --</option>
+                <option value="Desarrollo de Software">Desarrollo de Software</option>
+                <option value="Analítica de Datos">Analítica de Datos</option>
+                <option value="Diseño Web Frontend">Diseño Web Frontend</option>
+            </select>
+            <small id="errorPrograma"></small>
+        </div>
+
+        <div class="campo">
+            <label>Modalidad:</label>
+            <div class="radios">
+                <label><input type="radio" name="modalidad" value="Presencial" checked> Presencial</label>
+                <label><input type="radio" name="modalidad" value="Virtual"> Virtual</label>
+            </div>
+        </div>
+
+        <div class="campo">
+            <label for="observaciones">Observaciones (opcional):</label>
+            <textarea id="observaciones" name="observaciones" rows="2"
+                placeholder="Ej. Tiene conocimientos previos en HTML"></textarea>
+        </div>
+
+        <button type="submit" id="btnGuardar">Registrar Aprendiz</button>
+        <button type="button" id="btnLimpiarTodo">Borrar todos los registros</button>
+    </form>
+
+    <!-- Mensaje de estado para el Callback y la Promesa -->
+    <p id="estadoSistema"></p>
+
+    <!-- Tabla donde se pintan los datos del Array / LocalStorage -->
+    <h2>Aprendices Registrados (<span id="contador">0</span>)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Documento</th>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Programa</th>
+                <th>Modalidad</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody id="tablaAprendices"></tbody>
+    </table>
+
+    <script src="../js/7_final.js"></script>
+</body>
+
+</html>
