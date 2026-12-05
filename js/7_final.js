@@ -1,7 +1,5 @@
 
-// ============================================================
 // 1. CAPTURA DE ELEMENTOS DEL DOM
-// ============================================================
 const formRegistro = document.getElementById("formRegistro");
 const inputNombre = document.getElementById("nombre");
 const inputDocumento = document.getElementById("documento");
@@ -19,9 +17,7 @@ const contador = document.getElementById("contador");
 const btnLimpiarTodo = document.getElementById("btnLimpiarTodo");
 
 
-// ============================================================
-// 2. ARRAY + LOCALSTORAGE (Cargar datos guardados al iniciar)
-// ============================================================
+
 // Si ya hay datos en LocalStorage los convertimos con JSON.parse; si no,
 // iniciamos un arreglo vacío []
 let aprendices = JSON.parse(localStorage.getItem("aprendices")) || [];
@@ -66,9 +62,9 @@ const eliminarAprendiz = (indice) => {
 renderizarTabla();
 
 
-// ============================================================
+
 // 3. VALIDACIONES EN TIEMPO REAL (Funciones Flecha + eventos "input"/"change")
-// ============================================================
+
 const validarNombre = () => {
     const valor = inputNombre.value.trim();
     if (valor.length < 3) {
@@ -116,9 +112,7 @@ inputCorreo.addEventListener("input", validarCorreo);
 selectPrograma.addEventListener("change", validarPrograma);
 
 
-// ============================================================
 // 4. CALLBACK + PROMESA (Validar duplicado y guardar registro)
-// ============================================================
 
 // CALLBACK: Función flecha que recibe los datos y una función callback para
 // notificar estado
@@ -162,9 +156,8 @@ const guardarAprendizPromesa = (datosAprendiz) => {
 };
 
 
-// ============================================================
 // 5. EVENTO SUBMIT CON NEW FORMDATA()
-// ============================================================
+
 formRegistro.addEventListener("submit", (event) => {
     event.preventDefault();
 

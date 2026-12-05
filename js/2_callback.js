@@ -44,6 +44,7 @@ formCallback.addEventListener("submit", (event) => {
                 resultadoCallback.innerHTML = `<p style='color: red;'>${error}</p>`;
                 return;
             }
+            
 
             resultadoCallback.innerHTML = `
                 <p style='color: green;'>
@@ -51,6 +52,7 @@ formCallback.addEventListener("submit", (event) => {
                     Descuento: ${datos.descuento}% |
                     <strong>Total: $${datos.total}</strong>
                 </p>
+
             `;
         }
     );

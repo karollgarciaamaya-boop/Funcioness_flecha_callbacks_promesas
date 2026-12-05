@@ -11,7 +11,6 @@ function procesarTarea(tarea, prioridad, callback) {
         const tareaLimpia = tarea.trim();
 
         if (tareaLimpia === "") {
-            // 3. Aquí se llama a "callback" (y se le pasan 2 valores: mensaje y color)
             callback("Escribe una tarea antes de continuar.", "red");
         // 2. Aquí se usa "prioridad":
         } else if (prioridad === "alta") {

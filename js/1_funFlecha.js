@@ -43,5 +43,5 @@ formulario.addEventListener("submit",(evento) =>{
     if(validarNombre()){
         alert(`Hola ${nombre.value.trim() } gracias por tu mensaje te responderemos a la brevedad`);
     }
-
+    
 });

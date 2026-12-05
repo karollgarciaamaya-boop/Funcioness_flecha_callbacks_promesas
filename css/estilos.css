@@ -1,0 +1,512 @@
+
+/* =================================
+   ESTILOS GENERALES
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    padding: 35px 20px;
+    color: #624b79;
+    background: linear-gradient(
+        135deg,
+        #82dedf,
+        #b9e9ee,
+        #f5c9e5,
+        #d9c2f5,
+        #a9dfe9
+    );
+    background-size: 300% 300%;
+    animation: fondo 15s ease infinite;
+    overflow-x: hidden;
+}
+
+@keyframes fondo {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* =================================
+   LLUVIA DE DULCES
+================================= */
+
+.lluvia-dulces {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.lluvia-dulces span {
+    position: absolute;
+    top: -70px;
+    font-size: 28px;
+    opacity: 0.85;
+    animation: caer linear infinite;
+}
+
+.lluvia-dulces span:nth-child(1) {
+    left: 5%;
+    animation-duration: 10s;
+}
+
+.lluvia-dulces span:nth-child(2) {
+    left: 14%;
+    animation-duration: 14s;
+    animation-delay: 2s;
+}
+
+.lluvia-dulces span:nth-child(3) {
+    left: 23%;
+    animation-duration: 11s;
+    animation-delay: 4s;
+}
+
+.lluvia-dulces span:nth-child(4) {
+    left: 33%;
+    animation-duration: 15s;
+    animation-delay: 1s;
+}
+
+.lluvia-dulces span:nth-child(5) {
+    left: 43%;
+    animation-duration: 12s;
+    animation-delay: 3s;
+}
+
+.lluvia-dulces span:nth-child(6) {
+    left: 53%;
+    animation-duration: 16s;
+    animation-delay: 5s;
+}
+
+.lluvia-dulces span:nth-child(7) {
+    left: 63%;
+    animation-duration: 13s;
+    animation-delay: 2s;
+}
+
+.lluvia-dulces span:nth-child(8) {
+    left: 73%;
+    animation-duration: 17s;
+    animation-delay: 4s;
+}
+
+.lluvia-dulces span:nth-child(9) {
+    left: 83%;
+    animation-duration: 11s;
+    animation-delay: 1s;
+}
+
+.lluvia-dulces span:nth-child(10) {
+    left: 93%;
+    animation-duration: 14s;
+    animation-delay: 6s;
+}
+
+.lluvia-dulces span:nth-child(11) {
+    left: 38%;
+    animation-duration: 18s;
+    animation-delay: 7s;
+}
+
+.lluvia-dulces span:nth-child(12) {
+    left: 88%;
+    animation-duration: 12s;
+    animation-delay: 8s;
+}
+
+@keyframes caer {
+    0% {
+        transform: translateY(-80px) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(50vh) translateX(35px) rotate(180deg);
+    }
+
+    100% {
+        transform: translateY(110vh) translateX(-20px) rotate(360deg);
+    }
+}
+
+/* =================================
+   CONTENIDO PRINCIPAL
+================================= */
+
+body > *:not(.lluvia-dulces) {
+    position: relative;
+    z-index: 1;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* =================================
+   TITULOS
+================================= */
+
+h1 {
+    text-align: center;
+    font-size: 38px;
+    color: #9254b5;
+    margin-bottom: 20px;
+    text-shadow: 2px 3px 0 white;
+    animation: aparecer 1s ease;
+}
+
+h2 {
+    color: #a15bbd;
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+h3 {
+    color: #a15bbd;
+    margin-bottom: 12px;
+}
+
+p {
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+/* =================================
+   NAVEGACION
+================================= */
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 30px auto;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    background: linear-gradient(135deg, #b77bd5, #e89acb);
+    padding: 13px 24px;
+    border-radius: 30px;
+    font-weight: bold;
+    box-shadow: 0 5px 0 #9661b5;
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    transform: translateY(-6px) scale(1.05);
+    background: linear-gradient(135deg, #ed9dc8, #b98ce4);
+    box-shadow: 0 9px 15px #9b72bd80;
+}
+
+/* =================================
+   SECCIONES Y TARJETAS
+================================= */
+
+section {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 32px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    border-radius: 28px;
+    box-shadow: 0 15px 35px rgba(111, 75, 145, 0.16);
+    backdrop-filter: blur(12px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: aparecer 0.8s ease;
+}
+
+section:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(111, 75, 145, 0.22);
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   FORMULARIOS
+================================= */
+
+form {
+    width: 100%;
+}
+
+label {
+    display: block;
+    color: #80559e;
+    font-weight: 600;
+    margin: 15px 0 8px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 2px solid #e6c8ef;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #624b79;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #ba83db;
+    box-shadow: 0 0 0 4px #dcbaf266;
+    transform: scale(1.01);
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    width: auto;
+    accent-color: #b77bd5;
+}
+
+/* =================================
+   BOTONES
+================================= */
+
+button,
+input[type="submit"] {
+    width: auto;
+    padding: 13px 27px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 30px;
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    background: linear-gradient(135deg, #bd83df, #ed9bc7);
+    box-shadow: 0 6px 0 #9865b8;
+    transition: all 0.25s ease;
+}
+
+button:hover,
+input[type="submit"]:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px #a37acb66;
+    filter: brightness(1.08);
+}
+
+button:active,
+input[type="submit"]:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #9865b8;
+}
+
+/* =================================
+   RESULTADOS Y MENSAJES
+================================= */
+
+#resultadoCallback,
+#resultadoCallback2,
+#mensajeInventario,
+#estadoPedido,
+#estadoSistema,
+#mensajes,
+#resultados,
+#listas {
+    margin-top: 20px;
+    padding: 18px;
+    background: linear-gradient(135deg, #f8e8fa, #e8f8fa);
+    border: 1px solid #e5c9ed;
+    border-radius: 18px;
+    min-height: 20px;
+}
+
+/* =================================
+   LISTAS
+================================= */
+
+ul,
+ol {
+    padding-left: 25px;
+    margin-top: 15px;
+}
+
+li {
+    padding: 10px;
+    margin-bottom: 9px;
+    border-radius: 12px;
+    background: #faedf8;
+    transition: all 0.3s ease;
+}
+
+li:hover {
+    background: #f0dcf6;
+    transform: translateX(5px);
+}
+
+/* =================================
+   TABLAS
+================================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+    border-radius: 15px;
+    overflow: hidden;
+    background: white;
+}
+
+th {
+    background: linear-gradient(135deg, #ad7bd0, #d98fc9);
+    color: white;
+    font-weight: bold;
+}
+
+th, td {
+    padding: 14px;
+    border: 1px solid #ead8f3;
+    text-align: left;
+}
+
+tr:nth-child(even) {
+    background: #fbf0fa;
+}
+
+tr:hover {
+    background: #f1e4fa;
+}
+
+/* =================================
+   MENSAJES DE VALIDACION
+================================= */
+
+small {
+    display: block;
+    color: #d66c9d;
+    margin-top: 6px;
+}
+
+.error {
+    color: #d95383;
+}
+
+.exito {
+    color: #429b83;
+}
+
+/* =================================
+   ELEMENTOS ADICIONALES
+================================= */
+
+hr {
+    border: none;
+    height: 2px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        #d6a4df,
+        #f0b3d4,
+        transparent
+    );
+    margin: 25px 0;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 18px;
+}
+
+/* =================================
+   ADAPTACION A CELULARES
+================================= */
+
+@media (max-width: 650px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    section {
+        padding: 20px;
+        margin: 22px auto;
+    }
+
+    nav {
+        gap: 10px;
+    }
+
+    nav a {
+        padding: 10px 15px;
+        font-size: 13px;
+    }
+
+    button,
+    input[type="submit"] {
+        max-width: 100%;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .lluvia-dulces span {
+        font-size: 21px;
+    }
+}
+
+/* =================================
+   RESPETAR PREFERENCIAS DE MOVIMIENTO
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
